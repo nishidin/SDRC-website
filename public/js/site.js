@@ -115,6 +115,10 @@ if(!calm)$$('.logo').forEach(l=>{const pl=()=>{l.classList.remove('play');l.getB
 /* posters */
 const lb=$('#lb'),li=lb.querySelector('img');$$('.po').forEach(b=>b.onclick=()=>{const i=b.firstElementChild;li.src=i.src;li.alt=i.alt;lb.showModal()});lb.onclick=e=>{if(e.target!==li)lb.close()};
 
+/* the video loads from X only when someone presses play */
+$$('.vp').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src='https://platform.twitter.com/embed/Tweet.html?dnt=true&conversation=none&id='+b.dataset.tweet;f.title=b.getAttribute('aria-label').replace('Play the video: ','');f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;
+addEventListener('message',e=>{if(e.origin!=='https://platform.twitter.com'||e.source!==f.contentWindow)return;let d=e.data;if(typeof d==='string')try{d=JSON.parse(d)}catch(x){return}const t=d&&d['twttr.embed'],p=t&&t.params&&t.params[0];if(p&&p.height)f.style.height=p.height+'px'});b.replaceWith(f);f.focus()});
+
 /* entrances */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0&&e.target.offsetParent){e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e));
 }
