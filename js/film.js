@@ -1,0 +1,32 @@
+/* Follow one lantern: a 40 s explainer drawn from a clock, so it can be scrubbed or recorded. */
+{
+const svg=document.getElementById('film'),T=40,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)},at=(t,a,d=.6)=>ez((t-a)/d);
+const lan=(x,y,s,on=1,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${on?`<circle cy="-62" r="74" fill="#fff" opacity="${.28*on}"/>`:''}<path d="M-30-96Q-30-134 0-134T30-96V-20H22V-96Q22-125 0-125T-22-96V-20H-30Z" fill="#0a2b2d"/><rect x="-19" y="-104" width="38" height="72" rx="15" fill="${on?'#ffc31f':'#8fa5a5'}"/><rect x="-28" y="-34" width="56" height="34" fill="#cf1f2e"/><rect x="-28" y="-112" width="56" height="13" fill="#cf1f2e"/></g>`;
+const hut=(x,y,s,on,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-42" y="-50" width="84" height="50" fill="#e8dcc0"/><path d="M-54-46L-30-82H30L54-46Z" fill="${c}"/><rect x="-30" y="-36" width="20" height="20" fill="${on?'#ffc31f':'#24484f'}"/><rect x="12" y="-36" width="20" height="20" fill="${on?'#ffc31f':'#24484f'}"/><rect x="-6" y="-32" width="14" height="32" fill="#0e6d62"/></g>`;
+let small=false;const cap=document.getElementById('cap');
+const txt=(h,s,fg)=>{if(small){if(cap.textContent!==s.join(' '))cap.textContent=s.join(' ');return `<text x="40" y="96" font-size="84" font-weight="700" style="font-stretch:80%" fill="${fg}">${h}</text>`}return `<text x="48" y="72" font-size="50" font-weight="700" style="font-stretch:80%" fill="${fg}">${h}</text>${s.map((l,i)=>`<text x="48" y="${110+i*31}" font-size="25" font-weight="500" fill="${fg}">${l}</text>`).join('')}`};
+const bg=(sky,gr)=>`<rect width="960" height="540" fill="${sky}"/><rect y="430" width="960" height="110" fill="${gr}"/>`;
+const table=`<rect x="200" y="408" width="560" height="22" fill="#7a5a36"/><rect x="236" y="430" width="20" height="90" fill="#5c4226"/><rect x="704" y="430" width="20" height="90" fill="#5c4226"/>`;
+const person=(x,y,s,sa,sk='#8a5a3a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0Q-44-92-18-112H18Q44-92 40 0Z" fill="${sa}"/><path d="M-20-112L34-30L40 0H22L-30-96Z" fill="#ffc31f"/><circle cy="-136" r="22" fill="${sk}"/><path d="M-23-136Q-24-164 0-164T23-136Q12-150 0-150T-23-136Z" fill="#1c1512"/><circle cx="16" cy="-160" r="10" fill="#1c1512"/></g>`;
+const S=[
+t=>{const a=at(t,.5),b=at(t,2),c=at(t,3.5);return bg('#a9dde3','#5fb59c')+table+
+ `<g transform="translate(300 ${408-(1-a)*-60-60*(1-a)*2})" opacity="${a}"><rect x="-62" y="-84" width="124" height="84" fill="#c9965a"/><rect x="-62" y="-84" width="124" height="20" fill="#a87740"/><rect x="-12" y="-84" width="24" height="40" fill="#f2d9ae"/></g>`+
+ `<g opacity="${b}" transform="translate(0 ${-50*(1-b)})">${[0,1,2,3].map(i=>`<rect x="430" y="${394-i*17}" width="100" height="14" fill="${i%2?'#0e6d62':'#2f8f6b'}"/>`).join('')}</g><g opacity="${c}">${person(650,408,1.15,'#077a85')}</g>`+txt('Inputs',['A kit, a grant and a trainer arrive.','Easy to count.'],'#0a2b2d')},
+t=>{const p=at(t,.6,.8),q=at(t,1.8,.8),r=at(t,3,.8),on=at(t,4.6,.5);const L=`<g transform="translate(480 408) scale(1.5)">${on?`<circle cy="-62" r="${84*on}" fill="#fff" opacity=".35"/>`:''}<rect x="-28" y="-34" width="56" height="34" fill="#cf1f2e" opacity="${p}"/><g transform="translate(0 ${-90*(1-q)})" opacity="${q}"><rect x="-19" y="-104" width="38" height="72" rx="15" fill="${on>.5?'#ffc31f':'#8fa5a5'}"/></g><g transform="translate(0 ${-120*(1-r)})" opacity="${r}"><rect x="-28" y="-112" width="56" height="13" fill="#cf1f2e"/><path d="M-30-96Q-30-134 0-134T30-96V-20H22V-96Q22-125 0-125T-22-96V-20H-30Z" fill="#0a2b2d"/></g></g>`;
+ return bg('#a9dde3','#5fb59c')+person(330,426,1.25,'#cf1f2e')+person(640,426,1.25,'#7a2f5c','#a06c48')+table+L+txt('Activities',['Women build the lantern, and learn','to open it up and mend it.'],'#0a2b2d')},
+t=>{const n=Math.round(40*at(t,.4,3.4));let o='';for(let i=0;i<n;i++)o+=lan(112+(i%10)*82,300+Math.floor(i/10)*72,.46);return `<rect width="960" height="540" fill="#077a85"/>`+o+txt('Outputs',['Forty lanterns leave the table.','Most reports stop here.'],'#fff')+`<text x="912" y="112" text-anchor="end" font-size="118" font-weight="800" style="font-stretch:75%" fill="#ffc31f">${n}</text>`},
+t=>{const d=at(t,.1,1);let o='';const off=[2,5,6,9,0,11];for(let i=0;i<12;i++){const k=off.indexOf(i),on=k<0||t<3+k*.45;o+=hut(95+(i%6)*154,i<6?356:478,i<6?.95:1.25,on,['#8a3b34','#3f6f86','#b5532f'][i%3])}
+ return bg('#0c2b4f','#0f4a45')+`<circle cx="850" cy="82" r="34" fill="#fff" opacity="${d}"/>`+o+txt('Outcomes',['Six months on, how many still work?','Is anyone earning from them?'],'#fff')},
+t=>{const off=[0,2,5,6,9,11];let o='';const px=[95,403,865,95,557,865],k=cl((t-.8)/5.2)*5,i0=Math.floor(k),f=ez(k-i0),x=px[i0]+((px[i0+1]??px[5])-px[i0])*f,row=k<2.5;for(let i=0;i<12;i++){const j=off.indexOf(i),on=j<0||k>=j-.05&&t>.9;o+=hut(95+(i%6)*154,i<6?356:478,i<6?.95:1.25,on,['#8a3b34','#3f6f86','#b5532f'][i%3])}
+ const pr=person(x+52,row?366:500,.62,'#cf1f2e');
+ return bg('#0c2b4f','#0f4a45')+`<circle cx="850" cy="82" r="34" fill="#fff"/>`+o+pr+txt('Impact',['The lights come back, because someone','local is paid to repair them.'],'#fff')}];
+const D=8;
+window.filmAt=t=>{small=innerWidth<=860;const i=Math.min(4,Math.floor(t/D));svg.innerHTML=S[i](t-i*D)+`<g>${[0,1,2,3,4].map(j=>`<rect x="${48+j*174}" y="520" width="166" height="7" fill="${i>=3||i===2?'#ffffff':'#0a2b2d'}" opacity=".28"/><rect x="${48+j*174}" y="520" width="${166*cl((t-j*D)/D)}" height="7" fill="${i>=2?'#ffc31f':'#cf1f2e'}"/>`).join('')}</g>`};
+const pl=document.getElementById('play'),sc=document.getElementById('scrub');let t=6,on=false,last=0,seen=false,auto=false;
+const draw=()=>{filmAt(Math.min(t,T-.001));sc.value=t/T*1000;sc.setAttribute('aria-valuetext',Math.round(t)+' of '+T+' seconds')};
+const tick=n=>{if(!on)return;t+=Math.min(.1,(n-last)/1000);last=n;if(t>=T){t=T;set(false)}draw();if(on)requestAnimationFrame(tick)};
+const set=v=>{on=v;pl.textContent=v?'Pause':t>=T?'Replay':'Play';if(v){if(t>=T)t=0;last=performance.now();requestAnimationFrame(tick)}};
+pl.onclick=()=>{seen=true;set(!on)};sc.oninput=()=>{seen=true;set(false);t=sc.value/1000*T;draw();pl.textContent='Play'};
+draw();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const fo=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){if(!auto)t=0;auto=true;set(true)}else if(!e[0].isIntersecting&&on)set(false)},{threshold:.6});fo.observe(svg)}
+}
